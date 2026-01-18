@@ -327,7 +327,7 @@ export class PartialTerminalCommand implements ICurrentPartialCommand {
 
 		if ((this.command !== undefined && !this.command.startsWith('\\')) || ignoreCommandLine) {
 			return new TerminalCommand(this._xterm, {
-				command: ignoreCommandLine ? '' : (this.command || ''),
+				command: this.command || '',
 				commandLineConfidence: ignoreCommandLine ? 'low' : (this.commandLineConfidence || 'low'),
 				isTrusted: !!this.isTrusted,
 				id: this.id,
